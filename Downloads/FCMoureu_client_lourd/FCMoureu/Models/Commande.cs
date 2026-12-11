@@ -92,7 +92,7 @@ namespace FCMoureu.Models
         /// soit tout est enregistré (commande, lignes, baisse des stocks), soit rien.
         /// Renvoie le numéro de la commande créée.
         /// </summary>
-        public static int Creer(int clientId, List<LigneCommande> panier)
+        public static int Creer(int clientId, List<LigneCommande> panier, string statut = "En attente")
         {
             if (panier.Count == 0)
             {
@@ -128,11 +128,12 @@ namespace FCMoureu.Models
                     // 2. Création de la commande
                     int commandeId;
                     using (var cmd = new SqliteCommand(
-                        "INSERT INTO Commandes (ClientId, Montant, Statut) VALUES (@client, @montant, 'En attente'); SELECT last_insert_rowid();",
+                        "INSERT INTO Commandes (ClientId, Montant, Statut) VALUES (@client, @montant, @statut); SELECT last_insert_rowid();",
                         conn, transaction))
                     {
                         cmd.Parameters.AddWithValue("@client", clientId);
                         cmd.Parameters.AddWithValue("@montant", montant);
+                        cmd.Parameters.AddWithValue("@statut", statut);
                         commandeId = Convert.ToInt32(cmd.ExecuteScalar());
                     }
 

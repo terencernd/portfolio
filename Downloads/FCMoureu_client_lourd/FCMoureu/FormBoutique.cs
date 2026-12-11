@@ -145,23 +145,28 @@ namespace FCMoureu
             }
 
             double total = _panier.Sum(l => l.SousTotal);
-            if (!Ui.Confirmer("Valider la commande pour " + total.ToString("0.00") + " € ?"))
+
+            // Fenêtre de paiement : si le client annule, rien n'est enregistré
+            using (FormPaiement formPaiement = new FormPaiement(total))
             {
-                return;
+                if (formPaiement.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
             }
 
             try
             {
-                int numero = Commande.Creer(_user.Id, _panier);
-                Ui.Info("Commande n°" + numero + " enregistrée. Merci !");
+                int numero = Commande.Creer(_user.Id, _panier, "Payée");
+                Ui.Info("Paiement accepté. Commande n°" + numero + " enregistrée. Merci !");
                 _panier.Clear();
                 AfficherPanier();
                 ChargerProduits();
             }
             catch (InvalidOperationException ex)
             {
-                // Stock modifié entre-temps : rien n'a été enregistré
-                Ui.Erreur(ex.Message);
+                // Stock modifié entre-temps : rien n'a été enregistré ni débité
+                Ui.Erreur(ex.Message + "\nLa commande est annulée, aucun montant n'a été débité.");
                 ChargerProduits();
             }
             catch (Exception ex)

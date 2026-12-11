@@ -22,7 +22,8 @@ Un compte client peut être créé avec le bouton **S'inscrire**.
 
 **Tous les utilisateurs**
 - Connexion et inscription (email valide, mot de passe de 8 caractères minimum avec une lettre et un chiffre)
-- Boutique : filtre par catégorie, panier, validation de la commande
+- Boutique : filtre par catégorie, panier, paiement par carte simulé (contrôle de Luhn, date, CVV), validation de la commande
+  - Carte de test : `4242 4242 4242 4242`, date future (ex. `12/30`), CVV `123`
 - Mes commandes : historique et détail de chaque commande
 - L'équipe : liste des joueurs et biographie
 - Actualités du club
@@ -52,6 +53,7 @@ Un compte client peut être créé avec le bouton **S'inscrire**.
 - Fonctions d'administration visibles uniquement pour le rôle `admin`
 - Commande enregistrée dans une **transaction** : la commande, ses lignes et la baisse des stocks sont enregistrées ensemble, ou pas du tout
 - Clés étrangères activées : un produit déjà commandé ne peut pas être supprimé
+- Paiement simulé : aucune donnée bancaire n'est enregistrée dans la base
 
 ## Base de données
 
